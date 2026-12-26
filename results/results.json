@@ -1,0 +1,14 @@
+{
+  "n": 6,
+  "vectors": 1200,
+  "ref_weak_upper": 0.3125,
+  "ref_middle": 0.225586,
+  "ref_strong_lower": 0.15625,
+  "max_weak": 0.3125,
+  "min_strong": 0.15625,
+  "gap_k1": 0.15625,
+  "gap_k40": 0.004736,
+  "sumdist_k40": 0.02,
+  "sumdist_max_gap": 0.0,
+  "tie_gap_corr": 0.8177
+}
