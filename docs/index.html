@@ -24,11 +24,11 @@ It is not a reproduction of that paper and does not use its data or results.</p>
 <ol><li>Week 1: exact enumeration for n up to 8, using a subset dynamic program in place of brute force over signed orderings.</li><li>Week 2: search all integer step-size multisets with small entries and plot the full set of reachable (weak, strong) pairs.</li><li>Week 3: test candidate tie statistics (equal subset-sum pairs, zero-sum signed patterns) as predictors of the weak minus strong gap.</li><li>Week 4: write a short note with exact tables, plots, and any clean patterns or counterexamples found.</li></ol>
 <p><a href="proposal.pdf">Proposal as a one-page PDF</a></p>
 <h2 id="tied-sequences">Follow-up - exact values for tied step sizes</h2>
-<p>Two questions came up after the first toy. Is the gap exactly zero when all subset sums are distinct, and how big is it for specific tied sequences such as 1, 1, 1, 2, 2, 2 as the walk gets longer? All values here are exact counts.</p>
+<p>Two questions came up after the first toy. Is the gap exactly zero when all subset sums are distinct, and how big is it for specific tied sequences such as 1, 1, 1, 2, 2, 2 as the walk gets longer? All values here are exact counts, not samples (exact fractions for small n, the same recursion in float64 for large n).</p>
 <ul>
 <li>Distinct subset sums give a gap of exactly 0, and any tie gives a gap above 0 (two-line proof in the note). It held in all 268913 vectors checked, and every sum-distinct vector sat exactly at the middle value C(2n, n) / 4^n.</li>
 <li>For 1, 1, 1, 2, 2, 2 the weak value is 33/128, the strong value is 25/128 and the gap is 1/16. Six equal steps give a gap of 5/32.</li>
-<li>The gap shrinks like n^(-1/2). The square root of n times the gap settles at 0.3989 for all ones, 0.2409 for k ones and k twos, and 0.1841 for k ones and k threes (n = 1600). These match the limits for an i.i.d. walk with the same mix of step sizes. That match is numerical only.</li>
+<li>For these repeated sequences the gap shrinks like n^(-1/2). The square root of n times the gap settles at 0.3989 for all ones, 0.2409 for k ones and k twos, and 0.1841 for k ones and k threes (n = 1600). These match the limits for an i.i.d. walk with the same mix of step sizes. That match is numerical only.</li>
 </ul>
 <p><img src="tied-sequences.png" alt="Gap against tie count, and square root of n times the gap for tied sequences"></p>
 <p><a href="tied-sequences-note.pdf">Two-page note (PDF)</a>, <a href="tied-sequences-demo.html">a one-minute narrated demo</a> and <a href="https://github.com/aarushkandukoori/ties-and-persistence-gap-5586/tree/main/tied-sequences">code with saved outputs</a>.</p>

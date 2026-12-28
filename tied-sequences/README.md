@@ -8,7 +8,8 @@ every sign pattern, and compare
 * the gap, weak minus strong
 
 against the bounds in Iľkovič and Yan, Extremal persistence probabilities of exchangeable sign-invariant random
-variables (arXiv:2609.05586). All values are exact counts, not samples.
+variables (arXiv:2609.05586). All values are exact counts, not samples (exact fractions for small n,
+the same recursion in float64 for large n).
 
 Two-page note with the full write-up: [note/tied-sequences-note.pdf](note/tied-sequences-note.pdf)
 
@@ -24,7 +25,7 @@ Short narrated demo: [![demo](demo-preview.gif)](https://aarushkandukoori.github
 - When ties exist, the gap rises with the number of tied subset-sum pairs (rank correlation 0.50 to 0.83
   across the grids), but the count does not fix it.
 - For 1, 1, 1, 2, 2, 2: weak 33/128, strong 25/128, gap 1/16. For six equal steps the gap is 5/32.
-- The gap shrinks like n^(-1/2). sqrt(n) times the gap settles at 0.3989 for all ones, 0.2409 for
+- For these repeated sequences the gap shrinks like n^(-1/2). sqrt(n) times the gap settles at 0.3989 for all ones, 0.2409 for
   1^k 2^k, 0.1841 for 1^k 3^k (n = 1600) and 0.1728 for 1^k 2^k 3^k (n = 270). These match the limits for an
   i.i.d. walk with the same mix of step sizes; for 1^k 2^k that limit is (3 sqrt 5 - 5) / (4 sqrt pi).
   That match is numerical only.
