@@ -1,0 +1,14 @@
+Self-check passed: exact counter matches listing every walk; all-ones matches the simple random walk.
+Part 1, n=4, multisets from 1..12: 1365 vectors, 177 sum-distinct, sum-distinct with gap != 0: 0, tied with gap 0: 0, bound violations: 0, Spearman(gap, tie pairs) 0.7968, Spearman(gap, balanced pairs) 0.873
+Part 1, n=5, multisets from 1..16: 15504 vectors, 125 sum-distinct, sum-distinct with gap != 0: 0, tied with gap 0: 0, bound violations: 0, Spearman(gap, tie pairs) 0.8272, Spearman(gap, balanced pairs) 0.8381
+Part 1, n=6, multisets from 1..12: 12376 vectors, 0 sum-distinct, sum-distinct with gap != 0: 0, tied with gap 0: 0, bound violations: 0, Spearman(gap, tie pairs) 0.8145, Spearman(gap, balanced pairs) 0.7574
+Part 1, n=6, sets from 1..26: 230230 vectors, 53 sum-distinct, sum-distinct with gap != 0: 0, tied with gap 0: 0, bound violations: 0, Spearman(gap, tie pairs) 0.5038, Spearman(gap, balanced pairs) 0.7341
+Part 1, n=7, multisets from 1..9: 6435 vectors, 0 sum-distinct, sum-distinct with gap != 0: 0, tied with gap 0: 0, bound violations: 0, Spearman(gap, tie pairs) 0.799, Spearman(gap, balanced pairs) 0.6579
+Part 1, n=8, multisets from 1..7: 3003 vectors, 0 sum-distinct, sum-distinct with gap != 0: 0, tied with gap 0: 0, bound violations: 0, Spearman(gap, tie pairs) 0.7818, Spearman(gap, balanced pairs) 0.6735
+Part 2, 1^n: largest n 1600, sqrt(n) x weak = 0.7978, sqrt(n) x strong = 0.3989, sqrt(n) x gap = 0.3989, i.i.d. limit 0.3989
+Part 2, 1^k 2^k: largest n 1600, sqrt(n) x weak = 0.6973, sqrt(n) x strong = 0.4564, sqrt(n) x gap = 0.2409, i.i.d. limit 0.2409
+Part 2, 1^k 3^k: largest n 1600, sqrt(n) x weak = 0.6636, sqrt(n) x strong = 0.4795, sqrt(n) x gap = 0.1841, i.i.d. limit 0.1842
+Part 2, 1^k 2^k 3^k: largest n 270, sqrt(n) x weak = 0.6569, sqrt(n) x strong = 0.4840, sqrt(n) x gap = 0.1728, i.i.d. limit 0.1732
+Part 2, 1, 2, ..., n: largest n 12, sqrt(n) x weak = 0.5776, sqrt(n) x strong = 0.5395, sqrt(n) x gap = 0.0380
+1^k 2^k, i.i.d. limits in closed form: sqrt(n) x weak -> 0.6974, sqrt(n) x strong -> 0.4564, sqrt(n) x gap -> 0.2409
+Done in 176 s.

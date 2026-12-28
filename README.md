@@ -44,6 +44,12 @@ It generates its own synthetic data with fixed seeds, runs in under a minute, pr
 - Only n = 6 steps was tried, so all walks could be counted exactly. Nothing here shows how the pattern behaves for longer walks.
 - The tie count is one simple summary, and the 0.818 correlation describes these synthetic vectors only. It is not a proof of any relationship.
 
+## Follow-up - exact values for tied step sizes
+
+`tied-sequences/` checks that distinct subset sums give a gap of exactly 0 and computes exact weak and strong
+persistence for tied sequences such as 1, 1, 1, 2, 2, 2 as n grows. See `tied-sequences/README.md` and the
+two-page note in `tied-sequences/note/tied-sequences-note.pdf`.
+
 ## Proposal
 
 A one-page proposal for a small follow-up project is in `docs/proposal.pdf`.

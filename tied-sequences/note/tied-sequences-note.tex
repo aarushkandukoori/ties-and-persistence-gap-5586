@@ -1,0 +1,99 @@
+\documentclass[10.5pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+\setlength{\parskip}{4pt}
+\newtheorem*{obs}{Observation}
+\newcommand{\Pb}{\mathbb{P}}
+\begin{document}
+
+\begin{center}
+{\large\bfseries Ties and the gap between weak and strong persistence -\\ exact values for tied step sizes}\\[4pt]
+Aarush Kandukoori, Carnegie Mellon University \quad December 2026\\[2pt]
+{\small Based on D.~Iľkovič and J.~Yan, \emph{Extremal persistence probabilities of exchangeable sign-invariant random variables}, arXiv:2609.05586.}
+\end{center}
+
+\paragraph{Setup -} Fix positive step sizes $a=(a_1,\dots,a_n)$ and put equal weight on all $n!\,2^n$ signed orderings. The partial sums $S_k$ form an exchangeable, sign-invariant walk with no zero steps. Write
+$w(a)=\Pb(S_1,\dots,S_n\ge 0)$ (weak), $s(a)=\Pb(S_1,\dots,S_n>0)$ (strong) and $g(a)=w(a)-s(a)$ (the gap).
+The paper's bounds read $\binom{n-1}{\lfloor (n-1)/2\rfloor}2^{-n}\le s\le \binom{2n}{n}4^{-n}\le w\le \binom{n}{\lfloor n/2\rfloor}2^{-n}$.
+All values below are exact counts over (how many copies of each size are used, current sum), checked against listing every walk for small $n$.
+Code and saved outputs: \url{https://github.com/aarushkandukoori/ties-and-persistence-gap-5586/tree/main/tied-sequences}.
+
+\section*{1. Distinct subset sums give a gap of exactly zero}
+
+\begin{obs}
+$g(a)>0$ if and only if two different subsets of the steps have the same sum.
+\end{obs}
+\emph{Proof sketch.} A walk counted in $g$ stays $\ge 0$ and hits $0$ at some time $k$, so the steps signed $+$ and the steps signed $-$ among the first $k$ form two disjoint nonempty sets $A,B$ with equal sums. Conversely, if two different subsets have equal sums, removing their overlap gives such $A,B$ (both nonempty since all $a_i>0$). Then the walk that takes $A$ with $+$, then $B$ with $-$, then the rest with $+$ stays $\ge 0$ and touches $0$, so it is counted in $g$. \qed
+
+So the guess that sum-distinct steps give no gap holds exactly. The checks below confirm it and look at how big the gap is when ties exist.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Every vector of $n$ steps & vectors & sum-distinct & tied with $g=0$ & Spearman($g$, tied pairs) & Spearman($g$, balanced pairs)\\
+\midrule
+$n=4$, multisets from 1..12 & 1365 & 177 & 0 & 0.80 & 0.87\\
+$n=5$, multisets from 1..16 & 15504 & 125 & 0 & 0.83 & 0.84\\
+$n=6$, multisets from 1..12 & 12376 & 0 & 0 & 0.81 & 0.76\\
+$n=6$, distinct entries from 1..26 & 230230 & 53 & 0 & 0.50 & 0.73\\
+$n=7$, multisets from 1..9 & 6435 & 0 & 0 & 0.80 & 0.66\\
+$n=8$, multisets from 1..7 & 3003 & 0 & 0 & 0.78 & 0.67\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every one of these 268913 vectors, each sum-distinct vector had $w=s=\binom{2n}{n}4^{-n}$ exactly (the paper's middle value), every tied vector had $g>0$, and no vector broke the paper's bounds.
+``Tied pairs'' counts pairs of different subsets with equal sums. ``Balanced pairs'' counts pairs of disjoint nonempty sets with equal sums, which are exactly the ways a partial sum can come back to 0. The gap rises with both counts (rank correlation 0.5 to 0.87), but neither count fixes it: vectors with the same count can have quite different gaps (Figure 1a).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{../figure.png}
+\vspace{-14pt}
+\caption{\small (a) Gap against the number of tied subset-sum pairs for all 15504 multisets of 5 steps from 1..16. (b) $\sqrt{n}\times$gap for tied sequences as $n$ grows. Dotted lines are the limits for an i.i.d.\ walk with the same mix of step sizes (Section 3). Exact rationals up to $n=30$ or $40$, float64 recursion beyond.}
+\end{figure}
+
+\section*{2. Exact values for specific tied sequences}
+
+$1^k2^k$ means $k$ ones and $k$ twos, so $n=2k$. All-ones is the simple random walk and hits both of the paper's extremes.
+
+\begin{center}\small
+\begin{tabular}{lllll rr}
+\toprule
+Sequence & $n=6$: weak & strong & gap & & $\sqrt{n}\,g$ at largest $n$ & i.i.d.\ limit\\
+\midrule
+$1^n$ & 5/16 & 5/32 & 5/32 & & 0.3989 ($n=1600$) & 0.3989\\
+$1^k2^k$ & 33/128 & 25/128 & 1/16 & & 0.2409 ($n=1600$) & 0.2409\\
+$1^k3^k$ & 41/160 & 63/320 & 19/320 & & 0.1841 ($n=1600$) & 0.1842\\
+$1^k2^k3^k$ & 83/320 & 1121/5760 & 373/5760 & & 0.1728 ($n=270$) & 0.1732\\
+$1,2,\dots,n$ & 1199/5120 & 1111/5120 & 11/640 & & 0.0380 ($n=12$) & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $n=6$ the paper's bounds are $5/32\le s\le 231/1024\le w\le 5/16$. For $1,1,1,2,2,2$ the gap is $1/16=0.0625$, against $5/32\approx 0.156$ for all ones and $0$ for sum-distinct steps.
+Every value computed (all families, all $n$ up to 1600) sits inside the bounds. For $1^k2^k$, $\sqrt{n}\,g$ is 0.2404, 0.2408 and 0.2409 at $n=100$, 400 and 1600. For $1,2,\dots,n$, $\sqrt{n}\,g$ falls from 0.144 at $n=3$ to 0.038 at $n=12$; we only reach $n=12$ exactly, so its trend is open.
+
+\section*{3. How the gap scales - an i.i.d.\ comparison}
+
+For an i.i.d.\ symmetric walk, the generating-function identities that follow from Spitzer's identity [2] give
+$\Pb(S_1,\dots,S_n>0)\sim e^{-A/2}/\sqrt{\pi n}$ and $\Pb(S_1,\dots,S_n\ge 0)\sim e^{A/2}/\sqrt{\pi n}$ with $A=\sum_{k\ge1}\Pb(S_k=0)/k$, so
+\[
+\sqrt{n}\,g \;\to\; \frac{2\sinh(A/2)}{\sqrt{\pi}}, \qquad A=-\frac{1}{2\pi}\int_{-\pi}^{\pi}\log\bigl(1-\varphi(t)\bigr)\,dt ,
+\]
+with $\varphi$ the characteristic function of one step. For all ones this is $1/\sqrt{2\pi}\approx 0.3989$. For steps $\pm1,\pm2$ with equal weight, $1-\varphi(t)=(1-\cos t)(3/2+\cos t)$, which gives $e^{A/2}=\sqrt5-1$ and
+\[
+\sqrt{n}\,w\to\frac{\sqrt5-1}{\sqrt\pi}\approx 0.6974,\qquad \sqrt{n}\,s\to\frac{\sqrt5+1}{4\sqrt\pi}\approx 0.4564,\qquad \sqrt{n}\,g\to\frac{3\sqrt5-5}{4\sqrt\pi}\approx 0.2409 .
+\]
+Our walk samples step sizes \emph{without} replacement, so for it this is only a heuristic. A separate recursion on the i.i.d.\ walk with steps $\pm1,\pm2$ gives $\sqrt{n}\,g=0.2387$, 0.2404 and 0.2408 at $n=100$, 400 and 1600, which checks the constant. The exact values for $1^k2^k$ at $n=1600$ give $\sqrt{n}\,w=0.6973$, $\sqrt{n}\,s=0.4564$ and $\sqrt{n}\,g=0.2409$.
+
+\paragraph{Conjecture (numerical only) -} For $a$ with $k$ copies of each of $v_1,\dots,v_m$ (no common factor), $\sqrt{n}\,g(a)$ tends to the i.i.d.\ limit $2\sinh(A/2)/\sqrt\pi$ for steps uniform on $\{\pm v_1,\dots,\pm v_m\}$. We have not proved this, and we have no closed form for $g$ at finite $k$.
+
+\paragraph{Next steps -} (1) prove the conjecture or find where it fails; (2) look for a closed form or a recursion in $k$ for the $1^k2^k$ gap; (3) describe the full set of reachable $(w,s)$ pairs for small $n$. The aim is a short workshop paper or a poster.
+
+\paragraph{References -}{\small
+[1] D.~Iľkovič and J.~Yan. Extremal persistence probabilities of exchangeable sign-invariant random variables. arXiv:2609.05586.
+[2] F.~Spitzer. A combinatorial lemma and its application to probability theory. Trans.\ Amer.\ Math.\ Soc.\ 82 (1956), 323-339.}
+
+\end{document}
